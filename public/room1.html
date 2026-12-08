@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room 1 · Memory Escape</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="room-header">
+      <p class="status player-bar"><b data-player-name></b> · <b data-player-points></b> points · Room 1 of 6</p>
+      <h1>Room 1: The Library</h1>
+      <p>Stage 1 of 6. Find all 15 pairs; every few pairs reveal one digit of the lock code. You see all the cards for 5 seconds at the start.</p>
+      <p class="stats">Time: <span id="timer">0:00</span> · Speed bonus: <b id="bonus">50</b> · Passing the room: <b>+100</b></p>
+    </header>
+
+    <section id="game" class="game" aria-label="Memory game"></section>
+    <p id="game-message" class="game-message" role="status"></p>
+
+    <section class="lock">
+      <h2>The lock</h2>
+      <div id="code-slots" class="code-slots" aria-label="Code found so far"></div>
+      <form id="lock-form" class="lock-form">
+        <label for="code-input">Enter the code</label>
+        <input id="code-input" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" required>
+        <button class="button" type="submit">Open</button>
+      </form>
+      <p id="lock-message" class="lock-message" role="status"></p>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/room1.js"></script>
+</body>
+</html>

@@ -2,45 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Memory Escape</title>
-  <link rel="stylesheet" href="css/style.css">
+  <!-- The game lives in public/. This page only sends visitors there, so GitHub Pages can stay on main / root. -->
+  <meta http-equiv="refresh" content="0; url=public/index.html">
+  <link rel="canonical" href="public/index.html">
 </head>
 <body>
-  <main class="panel intro">
-    <h1>Memory Escape</h1>
-    <p>You are locked inside. Every room hides a memory game.</p>
-    <p>Match the cards to find the code, enter it in the lock, and move to the next room. Fewer moves earn more points.</p>
-
-    <p id="returning" class="status" hidden>Welcome back, <b data-player-name></b>! You have <b data-player-points></b> points.</p>
-
-    <form id="start-form" class="start-form">
-      <label for="player-name">Your name</label>
-      <input id="player-name" maxlength="20" autocomplete="off" required>
-      <p class="status">Points: <b>0</b></p>
-      <button class="button" type="submit">Enter room 1</button>
-    </form>
-  </main>
-  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-  <script src="js/cloud.js"></script>
-  <script src="js/game.js"></script>
-  <script>
-    var existing = Game.player();
-    var nameInput = document.getElementById('player-name');
-    if (existing) {
-      document.getElementById('returning').hidden = false;
-      document.querySelectorAll('[data-player-name]').forEach(function (el) { el.textContent = existing.name; });
-      document.querySelectorAll('[data-player-points]').forEach(function (el) { el.textContent = existing.points; });
-      nameInput.value = existing.name;
-    }
-    document.getElementById('start-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = nameInput.value.trim();
-      if (!name) return;
-      Game.start(name);
-      window.location.href = 'room1.html';
-    });
-  </script>
+  <p><a href="public/index.html">Start Memory Escape</a></p>
 </body>
 </html>

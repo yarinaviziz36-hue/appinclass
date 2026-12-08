@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Escape</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="panel intro">
+    <h1>Memory Escape</h1>
+    <p>You are locked inside. Every room hides a memory game.</p>
+    <p>There are 6 rooms, and each one is a harder stage of the memory card game: find the 15 pairs to reveal the 4-digit code, enter it in the lock, and move on to the next room. The lock of room 6 is the exit door.</p>
+    <p class="status">Every room: <b>+25</b> for each digit you find (<b>100</b> for passing the room) and up to <b>+50</b> speed bonus when you open the lock fast.</p>
+
+    <p id="returning" class="status" hidden>Welcome back, <b data-player-name></b>! You have <b data-player-points></b> points.
+      <br><a id="continue" class="button secondary" href="room1.html">Continue where you stopped</a></p>
+
+    <form id="start-form" class="start-form">
+      <label for="player-name">Your name</label>
+      <input id="player-name" maxlength="20" autocomplete="off" required>
+      <p class="status">Points: <b>0</b></p>
+      <button class="button" type="submit">Start a new game</button>
+    </form>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    var existing = Game.player();
+    var nameInput = document.getElementById('player-name');
+    if (existing) {
+      document.getElementById('returning').hidden = false;
+      document.querySelectorAll('[data-player-name]').forEach(function (el) { el.textContent = existing.name; });
+      document.querySelectorAll('[data-player-points]').forEach(function (el) { el.textContent = existing.points; });
+      nameInput.value = existing.name;
+      var next = Game.nextRoomPage(existing);
+      if (next === 'end.html') document.getElementById('continue').hidden = true;
+      else document.getElementById('continue').href = next;
+    }
+    document.getElementById('start-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim();
+      if (!name) return;
+      Game.start(name);
+      window.location.href = Game.ROOMS[0].page;
+    });
+  </script>
+</body>
+</html>
