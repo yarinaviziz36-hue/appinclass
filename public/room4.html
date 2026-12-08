@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Room 1 · Memory Escape</title>
+  <title>Room 4 · Memory Escape</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="panel">
     <header class="room-header">
-      <p class="status player-bar"><b data-player-name></b> · <b data-player-points></b> points</p>
-      <h1>Room 1: The Library</h1>
-      <p>Each pair you match reveals one digit of the lock code. Fewer moves earn more points.</p>
-      <p class="stats">Moves: <span id="moves">0</span> · Pairs: <span id="pairs">0</span>/<span id="total-pairs">0</span></p>
+      <p class="status player-bar"><b data-player-name></b> · <b data-player-points></b> points · Room 4 of 6</p>
+      <h1>Room 4: The Kitchen</h1>
+      <p>Stage 4 of 6. Find all 15 pairs; every few pairs reveal one digit of the lock code. You see all the cards for 2 seconds at the start.</p>
+      <p class="stats">Time: <span id="timer">0:00</span> · Speed bonus: <b id="bonus">50</b> · Passing the room: <b>+100</b></p>
     </header>
 
-    <section id="board" class="board" aria-label="Memory cards"></section>
+    <section id="game" class="game" aria-label="Memory game"></section>
+    <p id="game-message" class="game-message" role="status"></p>
 
     <section class="lock">
       <h2>The lock</h2>
@@ -26,13 +27,14 @@
         <button class="button" type="submit">Open</button>
       </form>
       <p id="lock-message" class="lock-message" role="status"></p>
-      <button id="restart" class="button secondary" type="button">Shuffle again</button>
     </section>
   </main>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/game.js"></script>
-  <script src="js/room1.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/room4.js"></script>
 </body>
 </html>

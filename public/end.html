@@ -11,6 +11,7 @@
     <h1>You escaped!</h1>
     <p>Well done, <b data-player-name></b>.</p>
     <p class="score"><span data-player-points></span> points</p>
+    <p class="status">out of <b id="max-points"></b> possible</p>
     <ul id="room-scores" class="room-scores"></ul>
 
     <section class="leaderboard">
@@ -28,10 +29,18 @@
   <script>
     var player = Game.showStatus();
     if (player) {
+      document.getElementById('max-points').textContent = Game.MAX_POINTS;
       var list = document.getElementById('room-scores');
-      Object.keys(player.rooms).forEach(function (room) {
+      Game.ROOMS.forEach(function (room, i) {
+        if (!(room.id in player.rooms)) return;
         var li = document.createElement('li');
-        li.textContent = room.replace('room', 'Room ') + ': ' + player.rooms[room] + ' points';
+        var pts = player.rooms[room.id];
+        var bonus = Math.max(0, pts - Game.PASS_POINTS);
+        li.textContent = 'Room ' + (i + 1) + ', ' + room.name + ': ';
+        var b = document.createElement('b');
+        b.textContent = pts + ' points';
+        li.appendChild(b);
+        if (bonus) li.appendChild(document.createTextNode(' (incl. ' + bonus + ' speed bonus)'));
         list.appendChild(li);
       });
     }

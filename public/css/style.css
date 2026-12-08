@@ -139,3 +139,27 @@ p { line-height: 1.5; }
 .leaderboard-list li span { flex: 1; text-align: left; }
 .leaderboard-list li b { color: #f5c66b; }
 .leaderboard-list li.me { background: rgba(245, 198, 107, 0.15); }
+
+/* Points counter: pops when points are added */
+[data-player-points] { display: inline-block; }
+.bump { animation: bump 0.6s ease; }
+@keyframes bump { 30% { transform: scale(1.5); color: #bfe3a8; } }
+.points-pop {
+  position: absolute;
+  pointer-events: none;
+  display: inline-block;
+  margin-left: 4px;
+  color: #bfe3a8;
+  font-weight: 700;
+  animation: rise 1.4s ease forwards;
+}
+@keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-18px); } }
+
+.game { margin: 16px 0 8px; }
+.game-message { min-height: 1.5em; text-align: center; color: #c9b89a; margin: 0 0 16px; }
+
+/* Card game in every room: 30 cards */
+.board.cards-30 { grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0; }
+.board.cards-30 .face { font-size: clamp(1.1rem, 5.5vw, 1.8rem); border-radius: 8px; }
+
+.room-scores li b { color: #f5c66b; }
