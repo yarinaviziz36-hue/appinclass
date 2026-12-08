@@ -9,8 +9,9 @@
 <body>
   <main class="panel">
     <header class="room-header">
+      <p class="status player-bar"><b data-player-name></b> · <b data-player-points></b> points</p>
       <h1>Room 1: The Library</h1>
-      <p>Each pair you match reveals one digit of the lock code.</p>
+      <p>Each pair you match reveals one digit of the lock code. Fewer moves earn more points.</p>
       <p class="stats">Moves: <span id="moves">0</span> · Pairs: <span id="pairs">0</span>/<span id="total-pairs">0</span></p>
     </header>
 
@@ -28,6 +29,7 @@
       <button id="restart" class="button secondary" type="button">Shuffle again</button>
     </section>
   </main>
+  <script src="js/game.js"></script>
   <script src="js/room1.js"></script>
 </body>
 </html>

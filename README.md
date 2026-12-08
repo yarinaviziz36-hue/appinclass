@@ -10,11 +10,16 @@ To publish on GitHub Pages: Settings → Pages → Deploy from branch → `main`
 
 ## Files
 
-- `index.html` – start screen
+- `index.html` – start screen: the player enters their name and sees their points
 - `room1.html` + `js/room1.js` – room 1: card-matching game, each pair reveals one digit of the code
-- `room2.html` – placeholder for the next room
+- `end.html` – end screen with the total points and the points from each room
+- `js/game.js` – shared player name and points, saved in the browser (localStorage)
 - `css/style.css` – shared styles
+
+## Points
+
+Each room gives 100 points for a perfect game (one move per pair), minus 10 for each extra move, with at least 20. A room only counts once, so replaying it doesn't add points.
 
 ## Adding a room
 
-Copy `room1.html` and `js/room1.js`, change `PAIRS` (symbols and digits) and `NEXT_ROOM` in the new script, and point the previous room's `NEXT_ROOM` at it.
+Copy `room1.html` and `js/room1.js`, change `PAIRS` (symbols and digits), `ROOM_ID` and `NEXT_ROOM` in the new script, then point the previous room's `NEXT_ROOM` at the new room. The last room's `NEXT_ROOM` stays `end.html`.

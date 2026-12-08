@@ -104,3 +104,21 @@ p { line-height: 1.5; }
 .lock-message { min-height: 1.5em; }
 .lock-message.success { color: #bfe3a8; }
 .lock-message.error { color: #ff9b8a; }
+
+.status { color: #c9b89a; }
+.status b { color: #f5c66b; }
+.player-bar { margin: 0 0 8px; font-size: 0.95rem; }
+.start-form { display: grid; gap: 10px; justify-items: center; margin-top: 16px; }
+.start-form input {
+  width: 100%;
+  max-width: 260px;
+  padding: 10px;
+  font-size: 1.1rem;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #6b4d33;
+  background: #f3ead7;
+}
+.start-form .status { margin: 0; }
+.score { font-size: 2.4rem; font-weight: 700; color: #f5c66b; margin: 8px 0; }
+.room-scores { list-style: none; padding: 0; color: #c9b89a; }

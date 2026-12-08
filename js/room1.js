@@ -8,7 +8,15 @@
     { symbol: '🦉', digit: '1' }
   ];
   var CODE = PAIRS.map(function (p) { return p.digit; }).join('');
-  var NEXT_ROOM = 'room2.html';
+  var NEXT_ROOM = 'end.html';
+  var ROOM_ID = 'room1';
+
+  // 100 points for a perfect game (one move per pair), minus 10 for each extra move, at least 20.
+  function roomPoints(moves) {
+    return Math.max(20, 100 - (moves - PAIRS.length) * 10);
+  }
+
+  if (!Game.showStatus()) return;
 
   var board = document.getElementById('board');
   var slots = document.getElementById('code-slots');
@@ -109,10 +117,12 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (input.value.trim() === CODE) {
+    if (matched === PAIRS.length && input.value.trim() === CODE) {
       message.className = 'lock-message success';
-      message.textContent = 'Click! The door opens...';
-      try { localStorage.setItem('memoryEscape.room1', 'done'); } catch (err) { /* storage may be blocked */ }
+      var earned = roomPoints(moves);
+      Game.finishRoom(ROOM_ID, earned);
+      Game.showStatus();
+      message.textContent = 'Click! The door opens... +' + earned + ' points';
       setTimeout(function () { window.location.href = NEXT_ROOM; }, 1200);
     } else {
       message.className = 'lock-message error';
