@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You escaped! · Memory Escape</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="panel intro">
+    <h1>You escaped!</h1>
+    <p>Well done, <b data-player-name></b>.</p>
+    <p class="score"><span data-player-points></span> points</p>
+    <ul id="room-scores" class="room-scores"></ul>
+    <a class="button" href="index.html">Play again</a>
+  </main>
+  <script src="js/game.js"></script>
+  <script>
+    var player = Game.showStatus();
+    if (player) {
+      var list = document.getElementById('room-scores');
+      Object.keys(player.rooms).forEach(function (room) {
+        var li = document.createElement('li');
+        li.textContent = room.replace('room', 'Room ') + ': ' + player.rooms[room] + ' points';
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
