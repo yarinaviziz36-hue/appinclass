@@ -6,6 +6,7 @@ Guidelines for working on this project (Memory Escape, an escape-room game built
 - Plain HTML, CSS and JavaScript, no build step and no frameworks.
 - **All game files live in `public/`.** The root `index.html` only redirects to `public/index.html`, and the root `404.html` sends old or wrong addresses (like `/room1.html`) to the game, so GitHub Pages stays on "Deploy from branch → `main` / root" and the live link keeps working. Don't put game files at the root.
 - To play locally, open `public/index.html` (or the root `index.html`).
+- After changing any file in `public/js` or `public/css`, raise the `?v=` number on every `<script>`/`<link>` in `public/*.html` and in the root `index.html` redirect, so browsers load the new version instead of an old cached copy.
 - 6 rooms played in order, room 1 to room 6. **Every room is the same memory card game with 15 pairs (30 cards)**, with its own theme, and each room is a harder stage:
   | Room | Theme | Look at all cards at the start | Wrong cards stay open | Code |
   |------|-------|------|------|------|
