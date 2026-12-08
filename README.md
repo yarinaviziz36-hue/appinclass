@@ -13,8 +13,18 @@ To publish on GitHub Pages: Settings → Pages → Deploy from branch → `main`
 - `index.html` – start screen: the player enters their name and sees their points
 - `room1.html` + `js/room1.js` – room 1: card-matching game, each pair reveals one digit of the code
 - `end.html` – end screen with the total points and the points from each room
-- `js/game.js` – shared player name and points, saved in the browser (localStorage)
+- `js/game.js` – shared player name and points, saved in the browser (localStorage) and in Firestore
+- `js/cloud.js` – Firebase setup: saves each player to the Firestore collection `players` and reads the high scores
+- `firestore.rules` – Firestore security rules to paste in the Firebase console
 - `css/style.css` – shared styles
+
+## Firebase (Cloud Firestore)
+
+Every player is saved to the `players` collection in the Firebase project `appinclass-2eb48`: name, total points, points per room and the time of the last save. The end screen shows the top 10 players.
+
+To allow the game to read and write scores, open the Firebase console → Firestore Database → Rules, replace the rules with the content of `firestore.rules`, and click Publish.
+
+If Firebase can't be reached, the game still works and keeps the points in the browser only.
 
 ## Points
 

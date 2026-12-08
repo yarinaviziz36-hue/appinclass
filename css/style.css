@@ -122,3 +122,20 @@ p { line-height: 1.5; }
 .start-form .status { margin: 0; }
 .score { font-size: 2.4rem; font-weight: 700; color: #f5c66b; margin: 8px 0; }
 .room-scores { list-style: none; padding: 0; color: #c9b89a; }
+
+.leaderboard { margin: 20px auto; max-width: 320px; }
+.leaderboard h2 { margin-bottom: 8px; }
+.leaderboard-list { padding: 0; margin: 0; list-style: none; counter-reset: rank; }
+.leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #c9b89a;
+  counter-increment: rank;
+}
+.leaderboard-list li::before { content: counter(rank) "."; min-width: 1.5em; text-align: left; }
+.leaderboard-list li span { flex: 1; text-align: left; }
+.leaderboard-list li b { color: #f5c66b; }
+.leaderboard-list li.me { background: rgba(245, 198, 107, 0.15); }

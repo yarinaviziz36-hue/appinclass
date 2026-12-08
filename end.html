@@ -12,8 +12,18 @@
     <p>Well done, <b data-player-name></b>.</p>
     <p class="score"><span data-player-points></span> points</p>
     <ul id="room-scores" class="room-scores"></ul>
+
+    <section class="leaderboard">
+      <h2>High scores</h2>
+      <p id="leaderboard-status" class="status">Loading...</p>
+      <ol id="leaderboard" class="leaderboard-list"></ol>
+    </section>
+
     <a class="button" href="index.html">Play again</a>
   </main>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/game.js"></script>
   <script>
     var player = Game.showStatus();
@@ -23,6 +33,32 @@
         var li = document.createElement('li');
         li.textContent = room.replace('room', 'Room ') + ': ' + player.rooms[room] + ' points';
         list.appendChild(li);
+      });
+    }
+
+    // High-score table from Firestore; the current player's row is highlighted.
+    var board = document.getElementById('leaderboard');
+    var boardStatus = document.getElementById('leaderboard-status');
+    if (!Cloud.ready()) {
+      boardStatus.textContent = 'High scores are not available right now.';
+    } else {
+      Cloud.topPlayers(10).then(function (top) {
+        boardStatus.hidden = top.length > 0;
+        boardStatus.textContent = 'No scores yet.';
+        top.forEach(function (p) {
+          var li = document.createElement('li');
+          if (player && p.id === player.id) li.className = 'me';
+          var name = document.createElement('span');
+          name.textContent = p.name;
+          var pts = document.createElement('b');
+          pts.textContent = p.points;
+          li.appendChild(name);
+          li.appendChild(pts);
+          board.appendChild(li);
+        });
+      }).catch(function (e) {
+        console.warn(e);
+        boardStatus.textContent = 'Could not load high scores. Check the Firestore rules.';
       });
     }
   </script>
