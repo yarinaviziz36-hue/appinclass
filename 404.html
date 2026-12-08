@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory Escape</title>
+  <!-- GitHub Pages shows this page for any address that has no file, for example an old
+       link to room1.html from before the game moved to public/. It sends the visitor to the game. -->
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var file = path.slice(path.lastIndexOf('/') + 1);
+      var known = /^(index|end|room[1-6])\.html$/.test(file) ? file : 'index.html';
+      // The site lives at /appinclass/ on github.io (or at / on a custom domain).
+      var root = /^\/appinclass(\/|$)/.test(path) ? '/appinclass/' : '/';
+      var target = root + 'public/' + known;
+      if (target !== path) window.location.replace(target + window.location.search);
+    })();
+  </script>
+</head>
+<body>
+  <p>This page moved. <a href="/appinclass/public/index.html">Go to Memory Escape</a></p>
+</body>
+</html>

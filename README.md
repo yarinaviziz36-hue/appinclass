@@ -24,6 +24,7 @@ Every room: 15 pairs (30 cards). A digit of the code appears after 4, 8, 12 and 
 ## Files
 
 - `index.html` – redirects to `public/index.html`
+- `404.html` – GitHub Pages shows it for addresses with no file (like old links to `room1.html`) and it sends visitors to the game in `public/`
 - `public/index.html` – start screen: the player enters their name and sees their points
 - `public/js/cards.js` – the card game (15 pairs) used in every room
 - `public/roomN.html` + `public/js/roomN.js` – each room's page and its settings (symbols, code, difficulty)
