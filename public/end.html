@@ -28,6 +28,13 @@
   <script src="js/game.js"></script>
   <script>
     var player = Game.showStatus();
+    // Only a player who passed all 6 rooms has escaped: anyone else goes back to their next room
+    // (for example after an old cached room page sent them here too early).
+    var nextRoom = player && Game.nextRoomPage(player);
+    if (nextRoom && nextRoom !== 'end.html') {
+      window.location.replace(nextRoom);
+      player = null;
+    }
     if (player) {
       document.getElementById('max-points').textContent = Game.MAX_POINTS;
       var list = document.getElementById('room-scores');
